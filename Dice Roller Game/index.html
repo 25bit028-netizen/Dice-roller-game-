@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive 3D Dice Roller Game with Solo Roll and 2-Player battle modes, smooth animations, sound effects, and roll history." />
+  <title>Dice Roller Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div class="title-group">
+        <h1>Dice Roller</h1>
+        <p class="subtitle">Press <kbd>Space</kbd> or click Roll to play</p>
+      </div>
+      <button id="soundToggle" class="icon-btn" type="button" aria-label="Mute sound" title="Toggle sound">
+        <span id="soundIcon" aria-hidden="true">🔊</span>
+      </button>
+    </header>
+
+    <section class="controls-bar" aria-label="Game controls">
+      <div class="segmented" role="tablist" aria-label="Game mode">
+        <button id="modeSolo" class="seg-btn active" type="button" role="tab" aria-selected="true">Solo Roll</button>
+        <button id="modeVersus" class="seg-btn" type="button" role="tab" aria-selected="false">2-Player</button>
+      </div>
+
+      <div id="diceCountWrap" class="dice-count" aria-label="Number of dice">
+        <span class="control-label">Dice</span>
+        <div class="segmented compact">
+          <button class="seg-btn count-btn" type="button" data-count="1" aria-pressed="false">1</button>
+          <button class="seg-btn count-btn active" type="button" data-count="2" aria-pressed="true">2</button>
+          <button class="seg-btn count-btn" type="button" data-count="3" aria-pressed="false">3</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-felt" aria-live="polite">
+      <div id="statusBanner" class="status-banner">Ready to roll!</div>
+
+      <!-- Solo Arena -->
+      <div id="soloArena" class="arena solo-arena">
+        <div id="soloDiceRow" class="dice-row"></div>
+      </div>
+
+      <!-- 2-Player Arena -->
+      <div id="versusArena" class="arena versus-arena hidden">
+        <div class="player-slot" id="p1Slot">
+          <div class="player-meta">
+            <span class="player-name">Player 1</span>
+            <span class="player-score" id="p1Score">0</span>
+          </div>
+          <div id="p1DiceSlot" class="dice-row single"></div>
+        </div>
+
+        <div class="versus-divider" aria-hidden="true">VS</div>
+
+        <div class="player-slot" id="p2Slot">
+          <div class="player-meta">
+            <span class="player-name">Player 2</span>
+            <span class="player-score" id="p2Score">0</span>
+          </div>
+          <div id="p2DiceSlot" class="dice-row single"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="rollBtn" class="roll-btn" type="button">Roll Dice</button>
+        <button id="resetBtn" class="reset-btn" type="button">Reset</button>
+      </div>
+    </section>
+
+    <footer class="stats-footer">
+      <div id="soloStats" class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">Last Total</span>
+          <span id="statTotal" class="stat-value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Rolls</span>
+          <span id="statRolls" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Highest</span>
+          <span id="statHigh" class="stat-value">—</span>
+        </div>
+      </div>
+
+      <div id="versusStats" class="stats-grid hidden">
+        <div class="stat">
+          <span class="stat-label">Rounds</span>
+          <span id="statRounds" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Draws</span>
+          <span id="statDraws" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Leader</span>
+          <span id="statLeader" class="stat-value">Tie</span>
+        </div>
+      </div>
+
+      <div class="history-wrap">
+        <span class="history-label">Recent</span>
+        <div id="historyList" class="history-list">
+          <span class="history-empty">No rolls yet</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
